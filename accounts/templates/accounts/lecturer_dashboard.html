@@ -1,0 +1,7 @@
+{% extends "accounts/base.html" %}
+{% block title %}Lecturer Dashboard{% endblock %}
+{% block content %}
+    <h2>Lecturer Dashboard</h2>
+    <p>Welcome, {{ request.user.username }}. This page is restricted to the Lecturer group and superusers.</p>
+    <p><a href="{% url 'dashboard' %}">Back to Dashboard</a> | <a href="{% url 'logout' %}">Log out</a></p>
+{% endblock %}

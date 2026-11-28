@@ -1,0 +1,11 @@
+{% extends "accounts/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+    <h2>Dashboard</h2>
+    <p><strong>Username:</strong> {{ user.username }}</p>
+    <p><strong>Student ID:</strong> {{ user.student_id|default:"-" }}</p>
+    <p><strong>Faculty:</strong> {{ user.faculty|default:"-" }}</p>
+    <p><strong>Role:</strong>
+        {% for group in user.groups.all %}{{ group.name }} {% empty %}No role assigned{% endfor %}</p>
+    <p><a href="{% url 'lecturer_dashboard' %}">Lecturer Dashboard</a> | <a href="{% url 'logout' %}">Log out</a></p>
+{% endblock %}
