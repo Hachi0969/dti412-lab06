@@ -138,3 +138,11 @@ AUTH_USER_MODEL = 'accounts.CustomUser'
 
 # @login_required sends unauthenticated users here
 LOGIN_URL = 'login'
+
+# Django REST Framework: session login (browsable API) and HTTP Basic (API clients such as Postman)
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.SessionAuthentication',
+        'rest_framework.authentication.BasicAuthentication',
+    ],
+}
